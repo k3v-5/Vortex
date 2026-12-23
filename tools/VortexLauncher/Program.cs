@@ -41,6 +41,7 @@ internal static class Program
             "wwwroot.styles.css",
             "wwwroot.i18n.js",
             "wwwroot.renderers.js",
+            "wwwroot.quickSetup.js",
             "wwwroot.app.js",
             "wwwroot.icon.svg"
         };

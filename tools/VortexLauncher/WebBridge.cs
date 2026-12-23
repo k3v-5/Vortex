@@ -165,12 +165,32 @@ internal sealed class WebBridge
                 }
                 return await BuildSnapshotAsync().ConfigureAwait(false);
 
+            case "quickSetup":
+                var profile = ReadString(payload, "profile") ?? "quick-test";
+                var qsPw = ReadString(payload, "seedPassword");
+                var qsAutoOpen = payload.HasValue && payload.Value.TryGetProperty("autoOpenBrowser", out var qao)
+                    ? qao.GetBoolean()
+                    : _settings.AutoOpenBrowser;
+                var qsRes = await QuickSetupService.RunAsync(
+                    _repoRoot,
+                    profile,
+                    qsPw,
+                    qsAutoOpen,
+                    Orchestrator,
+                    (lvl, txt) => _emitEvent("log", new { level = lvl, text = txt, time = DateTime.Now.ToString("HH:mm:ss") }),
+                    (step, pct) => _emitEvent("quickSetupStep", new { step, pct })).ConfigureAwait(false);
+                if (!qsRes.Success) throw new InvalidOperationException(qsRes.Message);
+                _settings = _settings with { OnboardingDismissed = true, AutoOpenBrowser = qsAutoOpen };
+                _settingsStore.Save(_settings);
+                return new { message = qsRes.Value, snapshot = await BuildSnapshotAsync().ConfigureAwait(false) };
+
             case "saveSettings":
                 var lang = ReadString(payload, "language") ?? _settings.Language;
                 var theme = ReadString(payload, "theme") ?? _settings.Theme;
                 var auto = payload.HasValue && payload.Value.TryGetProperty("autoOpenBrowser", out var ao2) ? ao2.GetBoolean() : _settings.AutoOpenBrowser;
                 var pull = payload.HasValue && payload.Value.TryGetProperty("pullOllamaModels", out var po) ? po.GetBoolean() : _settings.PullOllamaModels;
-                var saveRes = _settingsStore.Save(_settings with { Language = lang, Theme = theme, AutoOpenBrowser = auto, PullOllamaModels = pull });
+                var dismissed = payload.HasValue && payload.Value.TryGetProperty("onboardingDismissed", out var od) ? od.GetBoolean() : _settings.OnboardingDismissed;
+                var saveRes = _settingsStore.Save(_settings with { Language = lang, Theme = theme, AutoOpenBrowser = auto, PullOllamaModels = pull, OnboardingDismissed = dismissed });
                 if (!saveRes.Success) throw new InvalidOperationException(saveRes.Message);
                 _settings = saveRes.Value!;
                 _applyTheme(_settings.Theme);

@@ -117,6 +117,39 @@ public static class ProcessRunnerService
         return null;
     }
 
+    public static string RefreshPathFromSystem()
+    {
+        if (!OperatingSystem.IsWindows())
+            return Environment.GetEnvironmentVariable("PATH") ?? string.Empty;
+
+        var machine = Environment.GetEnvironmentVariable("PATH", EnvironmentVariableTarget.Machine) ?? string.Empty;
+        var user = Environment.GetEnvironmentVariable("PATH", EnvironmentVariableTarget.User) ?? string.Empty;
+        var current = Environment.GetEnvironmentVariable("PATH") ?? string.Empty;
+
+        var merged = MergePathEntries(machine, user, current);
+        Environment.SetEnvironmentVariable("PATH", merged, EnvironmentVariableTarget.Process);
+        return merged;
+    }
+
+    public static string MergePathEntries(params string[] sources)
+    {
+        var seen = new HashSet<string>(OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
+        var parts = new List<string>();
+        foreach (var src in sources)
+        {
+            if (string.IsNullOrWhiteSpace(src)) continue;
+            foreach (var raw in src.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries))
+            {
+                var entry = raw.Trim().Trim('"');
+                if (entry.Length > 0 && seen.Add(entry))
+                {
+                    parts.Add(entry);
+                }
+            }
+        }
+        return string.Join(Path.PathSeparator, parts);
+    }
+
     public static void TryKillTree(int pid)
     {
         if (pid <= 4 || pid == Environment.ProcessId) return;

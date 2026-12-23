@@ -46,6 +46,7 @@
       }
     } else if (msg.type === 'event') {
       if (msg.name === 'log') addLog(msg.payload.level, msg.payload.text, msg.payload.time);
+      if (msg.name === 'quickSetupStep' && window.VORTEX_QUICK_SETUP) window.VORTEX_QUICK_SETUP.onStepEvent(msg.payload);
       if (msg.name === 'runtime' && state.snapshot) {
         state.snapshot.runtime = msg.payload;
         renderRuntime();
@@ -89,6 +90,7 @@
     $('btnTheme').textContent = state.theme === 'dark' ? t('themeDark') : t('themeLight');
     $('btnToggleDemoPw').textContent = state.demoPwShown ? t('btnHide') : t('btnReveal');
     document.querySelectorAll('.seg [data-lang]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-lang') === state.lang));
+    if (window.VORTEX_QUICK_SETUP) window.VORTEX_QUICK_SETUP.refreshTranslations(ctx());
   }
 
   function renderPresets() {
@@ -283,11 +285,16 @@
     if (r.password) await copyValue(r.password);
   });
 
+  if (window.VORTEX_QUICK_SETUP) {
+    window.VORTEX_QUICK_SETUP.bind({ getCtx: ctx, call, renderSnapshot, showToast, addLog });
+  }
+
   (async () => {
     try {
       const [snap, users] = await Promise.all([call('snapshot'), call('getDemoUsers')]);
       state.demoUsers = users || [];
       renderSnapshot(snap);
+      if (window.VORTEX_QUICK_SETUP) window.VORTEX_QUICK_SETUP.maybeAutoOpen(snap, ctx());
       addLog('ok', `Vortex ERP Launcher ${snap.appVersion} ready.`);
     } catch (e) { addLog('err', e.message); }
 

@@ -99,7 +99,8 @@ public sealed record LauncherSettings(
     string? LastRepoRoot = null,
     string LastPreset = "local-pg",
     bool AutoOpenBrowser = true,
-    bool PullOllamaModels = false
+    bool PullOllamaModels = false,
+    bool OnboardingDismissed = false
 );
 
 public sealed record LauncherSnapshot(

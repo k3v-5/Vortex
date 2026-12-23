@@ -37,6 +37,7 @@
       <header class="topbar">
         <div class="repo-chip" id="repoChip"><span id="repoPathText">—</span></div>
         <div class="topbar-actions">
+          <button class="btn btn-sm btn-primary" id="btnOpenQuickSetup" data-i18n="btnQuickSetup">Config. Rápida</button>
           <button class="btn btn-sm" id="btnRefresh" data-i18n="refresh">Verificar</button>
           <div class="seg" role="group" aria-label="Language">
             <button data-lang="es" class="active">ES</button>
@@ -205,9 +206,46 @@
       </footer>
     </main>
   </div>
+  <div class="modal-backdrop hidden" id="qsModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="card-head" style="margin-bottom:0;">
+        <div>
+          <div class="card-title" style="font-size:15px;" data-i18n="qsTitle"></div>
+          <div class="card-sub" data-i18n="qsSub"></div>
+        </div>
+        <button class="btn btn-sm" id="btnQsClose">×</button>
+      </div>
+      <div class="qs-grid" id="qsProfileGrid"></div>
+      <div id="qsProgressWrap" class="hidden">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+          <span class="card-sub" data-i18n="qsRunning"></span>
+          <span class="badge cryo" id="qsPct">0%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="qsBar" style="width:0%"></div></div>
+        <div class="qs-steps">
+          <div class="qs-step" id="qs-step-deps" data-i18n="qsStepDeps"></div>
+          <div class="qs-step" id="qs-step-env" data-i18n="qsStepEnv"></div>
+          <div class="qs-step" id="qs-step-restore" data-i18n="qsStepRestore"></div>
+          <div class="qs-step" id="qs-step-start" data-i18n="qsStepStart"></div>
+        </div>
+      </div>
+      <div class="alert crit hidden" id="qsError" style="font-family:var(--font-mono);font-size:11px;"></div>
+      <div class="launch-bar" style="margin-top:0;padding-top:12px;">
+        <label class="check-inline">
+          <input type="checkbox" id="chkQsDontShow" />
+          <span data-i18n="qsDontShow"></span>
+        </label>
+        <div class="launch-actions">
+          <button class="btn" id="btnQsSkip" data-i18n="qsSkip"></button>
+          <button class="btn btn-primary btn-lg" id="btnQsRun" data-i18n="qsRun"></button>
+        </div>
+      </div>
+    </div>
+  </div>
   <div class="toast" id="toast"></div>
   <script src="i18n.js"></script>
   <script src="renderers.js"></script>
+  <script src="quickSetup.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

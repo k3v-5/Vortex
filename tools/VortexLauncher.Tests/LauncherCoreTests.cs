@@ -212,4 +212,39 @@ public sealed class LauncherCoreTests : IDisposable
         slot.IsAlive.Should().BeFalse();
         slot.LastError.Should().Contain("28P01");
     }
+
+    [Fact]
+    public void ProcessRunnerService_MergePathEntries_DeduplicatesAndPreservesOrder()
+    {
+        var sep = Path.PathSeparator;
+        var merged = ProcessRunnerService.MergePathEntries(
+            $"C:\\Tools{sep}C:\\Program Files\\dotnet",
+            $"\"C:\\tools\"{sep}C:\\Users\\Demo\\AppData\\Local\\Programs\\node",
+            "");
+
+        var parts = merged.Split(sep);
+        parts.Should().Equal("C:\\Tools", "C:\\Program Files\\dotnet", "C:\\Users\\Demo\\AppData\\Local\\Programs\\node");
+    }
+
+    [Theory]
+    [InlineData("quick-test", false, false, false, false, "inmemory", false, new[] { "dotnet8", "nodejs" })]
+    [InlineData("docker-db", true, true, false, false, "docker-pg", false, new[] { "docker" })]
+    [InlineData("with-ollama", true, true, false, false, "inmemory", true, new[] { "ollama" })]
+    public void QuickSetupService_ComputeMissingPackages_ReturnsOnlyMissingTools(
+        string profile, bool hasDotnet, bool hasNode, bool hasDocker, bool hasOllama,
+        string expectedPreset, bool expectedPull, string[] expectedMissing)
+    {
+        var tools = new List<ToolStatus>
+        {
+            new("dotnet8", ".NET 8", ".NET 8", hasDotnet, true, hasDotnet, "", ""),
+            new("nodejs", "Node", "Node", hasNode, true, hasNode, "", ""),
+            new("docker", "Docker", "Docker", hasDocker, false, hasDocker, "", ""),
+            new("ollama", "Ollama", "Ollama", hasOllama, false, hasOllama, "", "")
+        };
+
+        var missing = QuickSetupService.ComputeMissingPackages(profile, tools, out var pullOllama, out var targetPreset);
+        targetPreset.Should().Be(expectedPreset);
+        pullOllama.Should().Be(expectedPull);
+        missing.Should().Equal(expectedMissing);
+    }
 }
