@@ -1,0 +1,1 @@
+export { CarHaulerLogisticsView } from './CarHaulerLogisticsView';

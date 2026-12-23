@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+ * VORTEX NORDIC AUTHORITY (VTX-SYS-06) — TOKENS OFICIALES LIGHT & DARK
+ * ============================================================================ */
+:root,
+[data-theme="light"] {
+  --vtx-bgCanvas: #EDF1F2;
+  --vtx-bgSurface: #FFFFFF;
+  --vtx-bgElevated: #F5F8F9;
+  --vtx-bgSubtle: #E3EAEB;
+  --vtx-textPrimary: #0B161B;
+  --vtx-textSecondary: #3E525B;
+  --vtx-textMuted: #6A808A;
+  --vtx-accentPrimary: #0F5257;
+  --vtx-accentPrimaryFg: #FFFFFF;
+  --vtx-accentSecondary: #0369A1;
+  --vtx-borderDefault: #CBD6D9;
+  --vtx-borderStrong: #8FA5AD;
+  --vtx-semanticOkBg: #E6F6F2;
+  --vtx-semanticOkText: #0B6E4F;
+  --vtx-semanticOkBorder: #79C7AF;
+  --vtx-semanticWarnBg: #FEF5E7;
+  --vtx-semanticWarnText: #9A5B06;
+  --vtx-semanticWarnBorder: #F3C078;
+  --vtx-semanticCritBg: #FDECEC;
+  --vtx-semanticCritText: #A82020;
+  --vtx-semanticCritBorder: #EDA2A2;
+  --vtx-semanticCryoBg: #E6F4F9;
+  --vtx-semanticCryoText: #0E5A7A;
+  --vtx-semanticCryoBorder: #7CC4E0;
+
+  /* Neutral scale for Tailwind bridge (Light) */
+  --vtx-n-50: #F5F8F9;
+  --vtx-n-100: #EDF1F2;
+  --vtx-n-200: #E3EAEB;
+  --vtx-n-300: #CBD6D9;
+  --vtx-n-400: #8FA5AD;
+  --vtx-n-500: #6A808A;
+  --vtx-n-600: #3E525B;
+  --vtx-n-700: #252C34;
+  --vtx-n-800: #1B2026;
+  --vtx-n-900: #14181C;
+  --vtx-n-950: #0E1114;
+}
+
+[data-theme="dark"] {
+  --vtx-bgCanvas: #0E1114;
+  --vtx-bgSurface: #14181C;
+  --vtx-bgElevated: #1B2026;
+  --vtx-bgSubtle: #222830;
+  --vtx-textPrimary: #E6EAEE;
+  --vtx-textSecondary: #9BA5B0;
+  --vtx-textMuted: #68737E;
+  --vtx-accentPrimary: #2E6F73;
+  --vtx-accentPrimaryFg: #F4F7F8;
+  --vtx-accentSecondary: #4A7491;
+  --vtx-borderDefault: #252C34;
+  --vtx-borderStrong: #38424E;
+  --vtx-semanticOkBg: #12211D;
+  --vtx-semanticOkText: #68B398;
+  --vtx-semanticOkBorder: #244A3D;
+  --vtx-semanticWarnBg: #241D12;
+  --vtx-semanticWarnText: #D4A056;
+  --vtx-semanticWarnBorder: #4D3B20;
+  --vtx-semanticCritBg: #261517;
+  --vtx-semanticCritText: #D47A7A;
+  --vtx-semanticCritBorder: #52292D;
+  --vtx-semanticCryoBg: #121E26;
+  --vtx-semanticCryoText: #7AB0C7;
+  --vtx-semanticCryoBorder: #243F52;
+
+  /* Neutral scale for Tailwind bridge (Inverted Dark) */
+  --vtx-n-50: #14181C;
+  --vtx-n-100: #1B2026;
+  --vtx-n-200: #222830;
+  --vtx-n-300: #252C34;
+  --vtx-n-400: #68737E;
+  --vtx-n-500: #9BA5B0;
+  --vtx-n-600: #CBD6D9;
+  --vtx-n-700: #E3EAEB;
+  --vtx-n-800: #EDF1F2;
+  --vtx-n-900: #F5F8F9;
+  --vtx-n-950: #FFFFFF;
+}
+
+@layer base {
+  body {
+    background-color: var(--vtx-bgCanvas);
+    color: var(--vtx-textPrimary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    @apply antialiased;
+  }
+
+  ::selection {
+    background-color: var(--vtx-accentPrimary);
+    color: var(--vtx-accentPrimaryFg);
+  }
+}
+
+/* Custom subtle scrollbar synchronized with Vortex Nordic */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--vtx-bgCanvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--vtx-borderStrong);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vtx-accentPrimary);
+}

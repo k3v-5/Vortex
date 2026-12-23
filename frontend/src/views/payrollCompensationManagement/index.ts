@@ -1,0 +1,1 @@
+export { PayrollCompensationManagementView } from './PayrollCompensationManagementView';

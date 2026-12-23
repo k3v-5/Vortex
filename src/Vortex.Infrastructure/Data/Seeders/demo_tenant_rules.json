@@ -1,0 +1,18 @@
+[
+  { "companyId": 57, "ruleKey": "Payroll.MobileWorkers.CatalogSource", "ruleValue": "Local", "isActive": true },
+  { "companyId": 57, "ruleKey": "Payroll.MobileWorkers.ActiveStatusFilter", "ruleValue": "ExcludeDeleted", "isActive": true },
+  { "companyId": 92, "ruleKey": "Payroll.MobileWorkers.HostingEnvironment", "ruleValue": "AzureCloud", "isActive": true },
+  { "companyId": 162, "ruleKey": "Payroll.MobileWorkers.CatalogSource", "ruleValue": "Remote_Transtek", "isActive": true },
+  { "companyId": 162, "ruleKey": "Payroll.MobileWorkers.ActiveStatusFilter", "ruleValue": "ExcludeDischarged", "isActive": true },
+  { "companyId": 171, "ruleKey": "Payroll.MobileWorkers.CatalogSource", "ruleValue": "Remote_Logmat", "isActive": true },
+  { "companyId": 171, "ruleKey": "Payroll.MobileWorkers.ActiveStatusFilter", "ruleValue": "ExcludeDischarged", "isActive": true },
+  { "companyId": 238, "ruleKey": "Payroll.MobileWorkers.CatalogSource", "ruleValue": "Remote_TransportesNavarro", "isActive": true },
+  { "companyId": 238, "ruleKey": "Payroll.MobileWorkers.ActiveStatusFilter", "ruleValue": "ExcludeDeleted", "isActive": true },
+  { "companyId": 305, "ruleKey": "Payroll.MobileWorkers.CatalogSource", "ruleValue": "Remote_3T", "isActive": true },
+  { "companyId": 305, "ruleKey": "Payroll.MobileWorkers.ActiveStatusFilter", "ruleValue": "ExcludeDischarged", "isActive": true },
+  { "companyId": 332, "ruleKey": "Payroll.MobileWorkers.CatalogSource", "ruleValue": "Remote_Cartograf", "isActive": true },
+  { "companyId": 332, "ruleKey": "Payroll.MobileWorkers.ActiveStatusFilter", "ruleValue": "ExcludeDischarged", "isActive": true },
+  { "companyId": 396, "ruleKey": "Payroll.MobileWorkers.CatalogSource", "ruleValue": "Remote_EGLopez", "isActive": true },
+  { "companyId": 396, "ruleKey": "Payroll.MobileWorkers.ActiveStatusFilter", "ruleValue": "ExcludeDischarged", "isActive": true },
+  { "companyId": 1, "ruleKey": "Treasury.PaymentReport.SisterCompanyExclusions", "ruleValue": "115,110", "isActive": true }
+]

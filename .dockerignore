@@ -1,0 +1,13 @@
+.git
+.github
+.vscode
+.vs
+**/bin/
+**/obj/
+frontend/node_modules/
+frontend/dist/
+VortexLegacy/
+RARA/
+docs/
+*.md
+*.log

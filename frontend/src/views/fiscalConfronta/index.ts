@@ -1,0 +1,1 @@
+export { FiscalConfrontaView } from './FiscalConfrontaView';

@@ -1,0 +1,1 @@
+export { EmployeeSeveranceView } from './employeeSeverance';

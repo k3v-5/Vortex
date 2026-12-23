@@ -1,0 +1,87 @@
+using System;
+using System.Collections.Generic;
+
+namespace Vortex.Application.Features.Treasury.DTOs;
+
+public record BankAccountLayoutSelectionDto(
+    string TipoLayout,
+    int IdLayout
+);
+
+public record BankAccountLegacyDto(
+    int Id,
+    int CompanyId,
+    int? IdBanco,
+    string BankName,
+    string Cuenta,
+    string Clabe,
+    string Moneda,
+    string ContactoBanco,
+    string TelContacto,
+    string NextelContacto,
+    string Comentario,
+    string Estatus,
+    string Alias,
+    string TipoCuenta,
+    string CuentaContable,
+    string CuentaContableComplementaria,
+    string AliasMovil,
+    bool MostrarMovil,
+    string? FechaInicial,
+    decimal SaldoInicialCuenta,
+    int? IdFormatoChequeBanco,
+    int? FormaDeGeneraPoliza,
+    bool NoGeneraPolizaEnDepositoCliente,
+    bool VerTesoreriaAnticipos,
+    bool Liquidaciones,
+    bool Amarradores,
+    bool Escuelita,
+    bool Viaticos,
+    bool CajaChica,
+    bool Proveedor,
+    bool PagosDirectos,
+    bool NominaFiscal,
+    bool NominaNoFiscal,
+    bool NominaFiniquito,
+    IReadOnlyList<BankAccountLayoutSelectionDto> Layouts,
+    string Message = ""
+);
+
+public record SaveBankAccountLegacyRequest(
+    int Id,
+    int? IdBanco,
+    string? BankName,
+    string? Cuenta,
+    string? Clabe,
+    string? Moneda,
+    string? ContactoBanco,
+    string? TelContacto,
+    string? NextelContacto,
+    string? Comentario,
+    string? Estatus,
+    string? Alias,
+    string? TipoCuenta,
+    string? CuentaContable,
+    string? CuentaContableComplementaria,
+    string? AliasMovil,
+    bool MostrarMovil,
+    string? FechaInicial,
+    decimal SaldoInicialCuenta,
+    int? IdFormatoChequeBanco,
+    int? FormaDeGeneraPoliza,
+    bool NoGeneraPolizaEnDepositoCliente,
+    bool VerTesoreriaAnticipos,
+    bool Liquidaciones,
+    bool Amarradores,
+    bool Escuelita,
+    bool Viaticos,
+    bool CajaChica,
+    bool Proveedor,
+    bool PagosDirectos,
+    bool NominaFiscal,
+    bool NominaNoFiscal,
+    bool NominaFiniquito,
+    List<BankAccountLayoutSelectionDto>? Layouts = null,
+    string? User = null,
+    int? CompanyId = null
+);

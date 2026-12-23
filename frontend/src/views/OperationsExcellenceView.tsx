@@ -1,0 +1,1 @@
+export { OperationsExcellenceView } from './operationsExcellence';

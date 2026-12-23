@@ -1,0 +1,91 @@
+name: Vortex ERP CI
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+
+env:
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  NODE_VERSION: '20'
+  DOTNET_VERSION: '8.0.x'
+  PYTHON_VERSION: '3.12'
+
+jobs:
+  backend:
+    name: Backend .NET Build & Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_DB: vortex_db
+          POSTGRES_USER: vortex_user
+          POSTGRES_PASSWORD: ci_local_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U vortex_user -d vortex_db"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - name: Restore solution
+        run: dotnet restore Vortex.sln
+      - name: Build solution (0 warnings / 0 errors)
+        run: dotnet build Vortex.sln --no-restore --configuration Release
+      - name: Run full test suite
+        env:
+          SEED_DEFAULT_PASSWORD: ${{ secrets.CI_SEED_DEFAULT_PASSWORD || 'CiTestSeed2026!' }}
+          Database__ConnectionString: Host=localhost;Port=5432;Database=vortex_db;Username=vortex_user;Password=ci_local_test_password;Include Error Detail=true;
+        run: dotnet test Vortex.sln --no-build --configuration Release --verbosity minimal
+
+  frontend:
+    name: Frontend Type-Check & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Build (tsc -b && vite build)
+        run: npm run build
+      - name: Run Vitest unit tests
+        run: npm test
+
+  quality-gates:
+    name: Security, Design System, i18n, RBAC & Nomenclature Gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Zero secrets scan
+        run: python scripts/verify_no_secrets.py
+      - name: UI design system & palette ratchet
+        run: python scripts/verify_ui_design_system.py
+      - name: i18n ES/EN dictionary parity
+        run: python scripts/verify_i18n_parity.py
+      - name: Frontend RBAC PermissionGuard coverage
+        run: python scripts/verify_frontend_rbac_coverage.py
+      - name: Canonical nomenclature E2E verifier
+        run: python scripts/verify_nomenclature_e2e.py
+      - name: Endpoint Result<T> unwrap verifier
+        run: python scripts/verify_endpoint_results.py

@@ -1,0 +1,1 @@
+export { EmployeeUniformView } from './employeeUniform';

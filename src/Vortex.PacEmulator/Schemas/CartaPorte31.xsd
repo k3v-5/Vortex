@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:cartaporte31="http://www.sat.gob.mx/CartaPorte31"
+           targetNamespace="http://www.sat.gob.mx/CartaPorte31"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+  <xs:element name="CartaPorte">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="RegimenesAduaneros" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="RegimenAduaneroCCP" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="RegimenAduanero" type="xs:string" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Ubicaciones">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Ubicacion" minOccurs="2" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="Domicilio" minOccurs="0">
+                      <xs:complexType>
+                        <xs:attribute name="Calle" type="xs:string" use="optional"/>
+                        <xs:attribute name="NumeroExterior" type="xs:string" use="optional"/>
+                        <xs:attribute name="NumeroInterior" type="xs:string" use="optional"/>
+                        <xs:attribute name="Colonia" type="xs:string" use="optional"/>
+                        <xs:attribute name="Localidad" type="xs:string" use="optional"/>
+                        <xs:attribute name="Referencia" type="xs:string" use="optional"/>
+                        <xs:attribute name="Municipio" type="xs:string" use="optional"/>
+                        <xs:attribute name="Estado" type="xs:string" use="required"/>
+                        <xs:attribute name="Pais" use="required">
+                          <xs:simpleType>
+                            <xs:restriction base="xs:string">
+                              <xs:pattern value="[A-Z]{3}"/>
+                            </xs:restriction>
+                          </xs:simpleType>
+                        </xs:attribute>
+                        <xs:attribute name="CodigoPostal" type="xs:string" use="required"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="TipoUbicacion" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:enumeration value="Origen"/>
+                        <xs:enumeration value="Destino"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="IDUbicacion" type="xs:string" use="optional"/>
+                  <xs:attribute name="RFCRemitenteDestinatario" type="xs:string" use="required"/>
+                  <xs:attribute name="NombreRemitenteDestinatario" type="xs:string" use="optional"/>
+                  <xs:attribute name="FechaHoraSalidaLlegada" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:pattern value="\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                  <xs:attribute name="DistanciaRecorrida" type="xs:decimal" use="optional"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Mercancias">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Mercancia" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="BienesTransp" type="xs:string" use="required"/>
+                  <xs:attribute name="Descripcion" type="xs:string" use="required"/>
+                  <xs:attribute name="Cantidad" type="xs:decimal" use="required"/>
+                  <xs:attribute name="ClaveUnidad" type="xs:string" use="required"/>
+                  <xs:attribute name="Unidad" type="xs:string" use="optional"/>
+                  <xs:attribute name="MaterialPeligroso" type="xs:string" use="optional"/>
+                  <xs:attribute name="PesoEnKg" type="xs:decimal" use="required"/>
+                  <xs:attribute name="ValorMercancia" type="xs:decimal" use="optional"/>
+                  <xs:attribute name="Moneda" type="xs:string" use="optional"/>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="Autotransporte" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="IdentificacionVehicular">
+                      <xs:complexType>
+                        <xs:attribute name="ConfigVehicular" type="xs:string" use="required"/>
+                        <xs:attribute name="PesoBrutoVehicular" type="xs:decimal" use="required"/>
+                        <xs:attribute name="PlacaVM" type="xs:string" use="required"/>
+                        <xs:attribute name="AnioModeloVM" type="xs:integer" use="required"/>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="Seguros">
+                      <xs:complexType>
+                        <xs:attribute name="AseguraRespCivil" type="xs:string" use="required"/>
+                        <xs:attribute name="PolizaRespCivil" type="xs:string" use="required"/>
+                        <xs:attribute name="AseguraMedAmbiente" type="xs:string" use="optional"/>
+                        <xs:attribute name="PolizaMedAmbiente" type="xs:string" use="optional"/>
+                        <xs:attribute name="AseguraCarga" type="xs:string" use="optional"/>
+                        <xs:attribute name="PolizaCarga" type="xs:string" use="optional"/>
+                        <xs:attribute name="PrimaSeguro" type="xs:decimal" use="optional"/>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="Remolques" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="Remolque" maxOccurs="2">
+                            <xs:complexType>
+                              <xs:attribute name="SubTipoRem" type="xs:string" use="required"/>
+                              <xs:attribute name="Placa" type="xs:string" use="required"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="PermSCT" type="xs:string" use="required"/>
+                  <xs:attribute name="NumPermisoSCT" type="xs:string" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="PesoBrutoTotal" type="xs:decimal" use="required"/>
+            <xs:attribute name="UnidadPeso" type="xs:string" use="required"/>
+            <xs:attribute name="PesoNetoTotal" type="xs:decimal" use="optional"/>
+            <xs:attribute name="NumTotalMercancias" type="xs:positiveInteger" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="FiguraTransporte" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="TiposFigura" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="TipoFigura" type="xs:string" use="required"/>
+                  <xs:attribute name="RFCFigura" type="xs:string" use="optional"/>
+                  <xs:attribute name="NumLicencia" type="xs:string" use="optional"/>
+                  <xs:attribute name="NombreFigura" type="xs:string" use="optional"/>
+                  <xs:attribute name="NumRegIdTribFigura" type="xs:string" use="optional"/>
+                  <xs:attribute name="ResidenciaFiscalFigura" type="xs:string" use="optional"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="Version" type="xs:string" use="required" fixed="3.1"/>
+      <xs:attribute name="IdCCP" use="required">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="CCC[0-9a-fA-F]{5}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="TranspInternac" use="required">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="Sí"/>
+            <xs:enumeration value="Si"/>
+            <xs:enumeration value="No"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="TotalDistRec" type="xs:decimal" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,91 @@
+using System;
+using Vortex.Domain.Lookups;
+
+namespace Vortex.Infrastructure.Lookups.Parity;
+
+public static partial class Wave05PickParityLookups
+{
+    private static void RegisterPart2(Action<LookupDefinition> register)
+    {
+        Reg(register, "pickbitacoraliquidacionmaster2", "bitacoraliquidacionmaster2", "usp_Fleet_AssignmentOrders_Pick", "Id", "Folio", "Status", true, "Id", "Folio", "Status", "CreatedAtUtc", "CompanyId");
+        Reg(register, "pickbitacorasinliquidar", "bitacorasinliquidar", "usp_Fleet_AssignmentOrders_Pick", "Id", "Folio", "Status", true, "Id", "Folio", "Status", "CreatedAtUtc", "CompanyId");
+        Reg(register, "pickbitacorasparaliuquidar", "bitacorasparaliuquidar", "usp_Fleet_AssignmentOrders_Pick", "Id", "Folio", "Status", true, "Id", "Folio", "Status", "CreatedAtUtc", "CompanyId");
+        Reg(register, "pickbolsasairesuspension", "bolsasairesuspension", "usp_Workshop_WorkOrders_Pick", "Id", "Folio", "UnitEconomicNumber", true, "Id", "Folio", "UnitEconomicNumber", "Status", "CreatedAtUtc");
+        Reg(register, "pickcajaahorro", "cajaahorro", "usp_Fleet_Units_Pick", "Id", "EconomicNumber", "Status", true, "Id", "EconomicNumber", "Status", "CreatedAtUtc", "Vin");
+        Reg(register, "pickcajaahorroaportacion", "cajaahorroaportacion", "usp_Fleet_Units_Pick", "Id", "EconomicNumber", "Status", true, "Id", "EconomicNumber", "Status", "CreatedAtUtc", "Vin");
+        Reg(register, "pickcajaahorropagoprestamo", "cajaahorropagoprestamo", "usp_Fleet_Units_Pick", "Id", "EconomicNumber", "Status", true, "Id", "EconomicNumber", "Status", "CreatedAtUtc", "Vin");
+        Reg(register, "pickcajaahorroperiodo", "cajaahorroperiodo", "usp_Fleet_Units_Pick", "Id", "EconomicNumber", "Status", true, "Id", "EconomicNumber", "Status", "CreatedAtUtc", "Vin");
+        Reg(register, "pickcajachica", "cajachica", "usp_Fleet_Units_Pick", "Id", "EconomicNumber", "Status", true, "Id", "EconomicNumber", "Status", "CreatedAtUtc", "Vin");
+        Reg(register, "pickcajasdisponibilidad", "cajasdisponibilidad", "usp_Fleet_Units_Pick", "Id", "EconomicNumber", "Status", true, "Id", "EconomicNumber", "Status", "CreatedAtUtc", "Vin");
+        Reg(register, "pickcamarasfrenotipo3030", "camarasfrenotipo3030", "usp_Master_StatusCatalog_Pick", "Id", "Code", "DisplayName", true, "Id", "Code", "DisplayName", "CreatedAtUtc", "CompanyId");
+        Reg(register, "pickcanales", "canales", "usp_Commercial_CrmContactDirectoryRecords_Pick", "Id", "Id", "ContactName", true, "Id", "ContactName", "CreatedAtUtc", "CompanyId", "CrmCompanyId");
+        Reg(register, "pickcancelarfactura", "cancelarfactura", "usp_BillingCfdi_CfdiBillingDocuments_Pick", "Id", "Folio", "Folio", true, "Id", "Folio", "CreatedAtUtc", "CompanyId", "Serie");
+        Reg(register, "pickcapacitacioncomentario", "capacitacioncomentario", "usp_EmployeeTraining_TrainingCourses_Pick", "Id", "CourseCode", "Description", true, "Id", "CourseCode", "Description", "Status", "CreatedAtUtc");
+        Reg(register, "pickcargaautoconsumo", "cargaautoconsumo", "usp_FuelManagement_FuelStorageTanks_Pick", "Id", "TankCode", "TankName", true, "Id", "TankCode", "TankName", "Status", "CreatedAtUtc");
+        Reg(register, "pickcargadiesel", "cargadiesel", "usp_Fuel_FuelVouchers_Pick", "Id", "VoucherFolio", "RouteName", true, "Id", "VoucherFolio", "RouteName", "Status", "CreatedAtUtc");
+        Reg(register, "pickcargadieselbitacora", "cargadieselbitacora", "usp_Fleet_AssignmentOrders_Pick", "Id", "Folio", "Status", true, "Id", "Folio", "Status", "CreatedAtUtc", "CompanyId");
+        Reg(register, "pickcargavalediesel", "cargavalediesel", "usp_Fuel_FuelVouchers_Pick", "Id", "VoucherFolio", "RouteName", true, "Id", "VoucherFolio", "RouteName", "Status", "CreatedAtUtc");
+        Reg(register, "pickcartaporte", "cartaporte", "usp_CartaPorte31_CartaPorteComprobantes_Pick", "Id", "Folio", "Status", true, "Id", "Folio", "Status", "CreatedAtUtc", "CompanyId");
+        Reg(register, "pickcasetas", "casetas", "usp_TollsAndTags_HighwayTollBooths_Pick", "Id", "BoothCode", "BoothName", true, "Id", "BoothCode", "BoothName", "Status", "CreatedAtUtc");
+        Reg(register, "pickcasetasgasto", "casetasgasto", "usp_TollsAndTags_HighwayTollBooths_Pick", "Id", "BoothCode", "BoothName", true, "Id", "BoothCode", "BoothName", "Status", "CreatedAtUtc");
+        Reg(register, "pickcasetasgasto_agregardirecto", "casetasgasto_agregardirecto", "usp_TollsAndTags_HighwayTollBooths_Pick", "Id", "BoothCode", "BoothName", true, "Id", "BoothCode", "BoothName", "Status", "CreatedAtUtc");
+        Reg(register, "pickcatalogoconceptossap", "catalogoconceptossap", "usp_ExtraordinaryExpenses_ExpenseConceptCatalogs_Pick", "Id", "Code", "Name", true, "Id", "Code", "Name", "CreatedAtUtc", "CompanyId");
+        Reg(register, "pickcatalogoservicios", "catalogoservicios", "usp_Commercial_CommercialAgreements_Pick", "Id", "AgreementFolio", "CustomerName", true, "Id", "AgreementFolio", "CustomerName", "Status", "CreatedAtUtc");
+        Reg(register, "pickcategoriasrendimiento", "categoriasrendimiento", "usp_Fleet_Units_Pick", "Id", "EconomicNumber", "Status", true, "Id", "EconomicNumber", "Status", "CreatedAtUtc", "Vin");
+        Reg(register, "pickcategoriassueldooperador", "categoriassueldooperador", "usp_Payroll_PayrollReceipts_Pick", "Id", "Folio", "Status", true, "Id", "Folio", "Status", "CreatedAtUtc", "CompanyId");
+        Reg(register, "pickcategoriasunidad", "categoriasunidad", "usp_Fleet_Units_Pick", "Id", "EconomicNumber", "Status", true, "Id", "EconomicNumber", "Status", "CreatedAtUtc", "Vin");
+        Reg(register, "pickcelulaspararelacion", "celulaspararelacion", "usp_Payroll_Employees_Pick", "Id", "EmployeeNumber", "FullName", true, "Id", "EmployeeNumber", "FullName", "Status", "CreatedAtUtc");
+        Reg(register, "pickcentroscosto", "centroscosto", "usp_CostAccountingAndBudget_CostCenters_Pick", "Id", "Code", "Name", true, "Id", "Code", "Name", "Status", "CreatedAtUtc");
+        Reg(register, "pickcgi", "cgi", "usp_Executive_InternalTickets_Pick", "Id", "Id", "Description", true, "Id", "Description", "CreatedAtUtc", "CompanyId", "ProjectId");
+        Reg(register, "pickchecklistdocumentacion", "checklistdocumentacion", "usp_Inspections_PreTripVehicleInspections_Pick", "Id", "UnitEconomicNumber", "UnitEconomicNumber", true, "Id", "UnitEconomicNumber", "CreatedAtUtc", "CompanyId", "InspectionFolio");
+        Reg(register, "pickcitataller", "citataller", "usp_Workshop_WorkOrders_Pick", "Id", "Folio", "UnitEconomicNumber", true, "Id", "Folio", "UnitEconomicNumber", "Status", "CreatedAtUtc");
+        Reg(register, "pickclasificacionaccesoriosherramientas", "clasificacionaccesoriosherramientas", "usp_EmployeeToolEquipment_ToolEquipmentItems_Pick", "Id", "ItemCode", "Name", true, "Id", "ItemCode", "Name", "Status", "CreatedAtUtc");
+        Reg(register, "pickclasificacioncontactos", "clasificacioncontactos", "usp_Commercial_CrmContactDirectoryRecords_Pick", "Id", "Id", "ContactName", true, "Id", "ContactName", "CreatedAtUtc", "CompanyId", "CrmCompanyId");
+        Reg(register, "pickclasificaciondanios", "clasificaciondanios", "usp_CargoInsurance_CargoDamageClaimRecords_Pick", "Id", "ClaimFolio", "Id", true, "Id", "ClaimFolio", "CreatedAtUtc", "CompanyId", "AccidentSiniestroRecordId");
+        Reg(register, "pickclasificacionesmovimientostramo", "clasificacionesmovimientostramo", "usp_Fleet_RouteLegs_Pick", "Id", "LegCode", "LegName", true, "Id", "LegCode", "LegName", "CreatedAtUtc", "CompanyId");
+        Reg(register, "pickclasificacionoperador", "clasificacionoperador", "usp_Payroll_Employees_Pick", "Id", "EmployeeNumber", "FullName", true, "Id", "EmployeeNumber", "FullName", "Status", "CreatedAtUtc");
+        Reg(register, "pickclasificacionpedido", "clasificacionpedido", "usp_FreightOrders_CustomerFreightOrders_Pick", "Id", "Folio", "CustomerName", true, "Id", "Folio", "CustomerName", "Status", "CreatedAtUtc");
+        Reg(register, "pickclasificacionpreventivo", "clasificacionpreventivo", "usp_Workshop_WorkOrders_Pick", "Id", "Folio", "UnitEconomicNumber", true, "Id", "Folio", "UnitEconomicNumber", "Status", "CreatedAtUtc");
+        Reg(register, "pickclasificaciontareas", "clasificaciontareas", "usp_Fleet_WorkAreas_Pick", "Id", "Id", "Nombre", true, "Id", "Nombre", "Estatus", "CreatedAtUtc", "Descripcion");
+        Reg(register, "pickclaveembalaje", "claveembalaje", "usp_Fleet_UnitSatCargoProductLinks_Pick", "Id", "Id", "Status", true, "Id", "Status", "CreatedAtUtc", "CompanyId", "UnitId");
+        Reg(register, "pickclavematerialpeligroso", "clavematerialpeligroso", "usp_Fleet_UnitSatCargoProductLinks_Pick", "Id", "Id", "Status", true, "Id", "Status", "CreatedAtUtc", "CompanyId", "UnitId");
+        Reg(register, "pickclaveproducto", "claveproducto", "usp_Fleet_UnitSatCargoProductLinks_Pick", "Id", "Id", "Status", true, "Id", "Status", "CreatedAtUtc", "CompanyId", "UnitId");
+        Reg(register, "pickclientesaddendamasiva", "clientesaddendamasiva", "usp_Billing_CustomerAddendaDefinitions_Pick", "Id", "Id", "CustomerName", true, "Id", "CustomerName", "CreatedAtUtc", "CompanyId", "CustomerId");
+        Reg(register, "pickclientesconvenios", "clientesconvenios", "usp_Commercial_CustomerCommercialAgreements_Pick", "Id", "AgreementFolio", "CustomerName", true, "Id", "AgreementFolio", "CustomerName", "Status", "CreatedAtUtc");
+        Reg(register, "pickclientesregistroventabascula", "clientesregistroventabascula", "usp_Commercial_Customers_Pick", "Id", "CustomerCode", "LegalName", true, "Id", "CustomerCode", "LegalName", "CreatedAtUtc", "CompanyId");
+        Reg(register, "pickclientestraslados", "clientestraslados", "usp_Commercial_Customers_Pick", "Id", "CustomerCode", "LegalName", true, "Id", "CustomerCode", "LegalName", "CreatedAtUtc", "CompanyId");
+        Reg(register, "pickcodigoagrupadorctassat", "codigoagrupadorctassat", "usp_Fleet_UnitSatCargoProductLinks_Pick", "Id", "Id", "Status", true, "Id", "Status", "CreatedAtUtc", "CompanyId", "UnitId");
+        Reg(register, "pickcodigosat", "codigosat", "usp_Fleet_UnitSatCargoProductLinks_Pick", "Id", "Id", "Status", true, "Id", "Status", "CreatedAtUtc", "CompanyId", "UnitId");
+        Reg(register, "pickcodigounidad", "codigounidad", "usp_Fleet_Units_Pick", "Id", "EconomicNumber", "Status", true, "Id", "EconomicNumber", "Status", "CreatedAtUtc", "Vin");
+        Reg(register, "pickcodigounidadsat", "codigounidadsat", "usp_Fleet_Units_Pick", "Id", "EconomicNumber", "Status", true, "Id", "EconomicNumber", "Status", "CreatedAtUtc", "Vin");
+        Reg(register, "pickcolocaciones", "colocaciones", "usp_Fleet_AssignmentOrders_Pick", "Id", "Folio", "Status", true, "Id", "Folio", "Status", "CreatedAtUtc", "CompanyId");
+        Reg(register, "pickcolonias", "colonias", "usp_GeographicTerritory_PostalCodeSettlements_Pick", "Id", "Id", "Id", true, "Id", "CreatedAtUtc", "CompanyId", "MunicipalityId", "StateProvinceCode");
+        Reg(register, "pickcomedorticket", "comedorticket", "usp_EmployeeDining_EmployeeMealVouchers_Pick", "Id", "EmployeeNumber", "Status", true, "Id", "EmployeeNumber", "Status", "CreatedAtUtc", "CompanyId");
+        Reg(register, "pickcomentariosfactura", "comentariosfactura", "usp_BillingCfdi_CfdiBillingDocuments_Pick", "Id", "Folio", "Folio", true, "Id", "Folio", "CreatedAtUtc", "CompanyId", "Serie");
+        Reg(register, "pickcomentariosfacturaproveedor", "comentariosfacturaproveedor", "usp_AccountsPayable_VendorPayableInvoices_Pick", "Id", "InvoiceFolio", "VendorName", true, "Id", "InvoiceFolio", "VendorName", "Status", "CreatedAtUtc");
+        Reg(register, "pickcomplementopagos", "complementopagos", "usp_Billing_PaymentReceiptComplements_Pick", "Id", "Folio", "CustomerName", true, "Id", "Folio", "CustomerName", "Status", "CreatedAtUtc");
+        Reg(register, "pickcomprobaciongastosviaticoscxp", "comprobaciongastosviaticoscxp", "usp_AccountsPayable_VendorPayableInvoices_Pick", "Id", "InvoiceFolio", "VendorName", true, "Id", "InvoiceFolio", "VendorName", "Status", "CreatedAtUtc");
+        Reg(register, "pickcomprobacionviaticoscxp", "comprobacionviaticoscxp", "usp_AccountsPayable_VendorPayableInvoices_Pick", "Id", "InvoiceFolio", "VendorName", true, "Id", "InvoiceFolio", "VendorName", "Status", "CreatedAtUtc");
+        Reg(register, "pickcomprobantefiscaldoctosadicionales", "comprobantefiscaldoctosadicionales", "usp_BillingCfdi_CfdiBillingDocuments_Pick", "Id", "Folio", "Folio", true, "Id", "Folio", "CreatedAtUtc", "CompanyId", "Serie");
+        Reg(register, "pickcomprobantefiscalproveedores", "comprobantefiscalproveedores", "usp_AccountsPayable_VendorPayableInvoices_Pick", "Id", "InvoiceFolio", "VendorName", true, "Id", "InvoiceFolio", "VendorName", "Status", "CreatedAtUtc");
+        Reg(register, "pickcomprobantesfiscales", "comprobantesfiscales", "usp_BillingCfdi_CfdiBillingDocuments_Pick", "Id", "Folio", "Folio", true, "Id", "Folio", "CreatedAtUtc", "CompanyId", "Serie");
+        Reg(register, "pickconceptocomprobantefiscal", "conceptocomprobantefiscal", "usp_BillingCfdi_CfdiBillingDocuments_Pick", "Id", "Folio", "Folio", true, "Id", "Folio", "CreatedAtUtc", "CompanyId", "Serie");
+        Reg(register, "pickconceptodeduccionsat", "conceptodeduccionsat", "usp_Payroll_PayrollReceipts_Pick", "Id", "Folio", "Status", true, "Id", "Folio", "Status", "CreatedAtUtc", "CompanyId");
+        Reg(register, "pickconceptonotas", "conceptonotas", "usp_Billing_CreditNotes_Pick", "Id", "Folio", "CustomerName", true, "Id", "Folio", "CustomerName", "Status", "CreatedAtUtc");
+        Reg(register, "pickconceptopercepcionsat", "conceptopercepcionsat", "usp_Payroll_PayrollReceipts_Pick", "Id", "Folio", "Status", true, "Id", "Folio", "Status", "CreatedAtUtc", "CompanyId");
+        Reg(register, "pickconceptosgastos", "conceptosgastos", "usp_ExtraordinaryExpenses_ExpenseConceptCatalogs_Pick", "Id", "Code", "Name", true, "Id", "Code", "Name", "CreatedAtUtc", "CompanyId");
+        Reg(register, "pickconceptosgastosviaticos", "conceptosgastosviaticos", "usp_TripAdvances_TripAdvanceRequests_Pick", "Id", "UnitEconomicNumber", "RouteName", true, "Id", "UnitEconomicNumber", "RouteName", "Status", "CreatedAtUtc");
+        Reg(register, "pickconceptosmetas", "conceptosmetas", "usp_ExecutiveBI_ExecutiveKpiTargets_Pick", "Id", "KpiCode", "KpiName", true, "Id", "KpiCode", "KpiName", "Status", "CreatedAtUtc");
+        Reg(register, "pickconceptosmetricaskpi", "conceptosmetricaskpi", "usp_ExecutiveBI_ExecutiveKpiTargets_Pick", "Id", "KpiCode", "KpiName", true, "Id", "KpiCode", "KpiName", "Status", "CreatedAtUtc");
+        Reg(register, "pickconceptosnotacredito", "conceptosnotacredito", "usp_Billing_CreditNotes_Pick", "Id", "Folio", "CustomerName", true, "Id", "Folio", "CustomerName", "Status", "CreatedAtUtc");
+        Reg(register, "pickconceptosviajes", "conceptosviajes", "usp_Fleet_AssignmentOrders_Pick", "Id", "Folio", "Status", true, "Id", "Folio", "Status", "CreatedAtUtc", "CompanyId");
+        Reg(register, "pickconciliacionautomatica", "conciliacionautomatica", "usp_TollsAndTags_HighwayTollBooths_Pick", "Id", "BoothCode", "BoothName", true, "Id", "BoothCode", "BoothName", "Status", "CreatedAtUtc");
+        Reg(register, "pickconciliacionbanco", "conciliacionbanco", "usp_Treasury_BankAccounts_Pick", "Id", "AccountNumber", "BankName", true, "Id", "AccountNumber", "BankName", "CreatedAtUtc", "CompanyId");
+        Reg(register, "pickconciliacionctassat", "conciliacionctassat", "usp_Fleet_UnitSatCargoProductLinks_Pick", "Id", "Id", "Status", true, "Id", "Status", "CreatedAtUtc", "CompanyId", "UnitId");
+        Reg(register, "pickconciliarcargasdieselbitacoras", "conciliarcargasdieselbitacoras", "usp_Fleet_AssignmentOrders_Pick", "Id", "Folio", "Status", true, "Id", "Folio", "Status", "CreatedAtUtc", "CompanyId");
+        Reg(register, "pickcondiciondeentradallantas", "condiciondeentradallantas", "usp_AdvancedTireRfid_TireDamageTypeCatalogs_Pick", "Id", "Id", "Id", true, "Id", "CreatedAtUtc", "CompanyId", "DamageCode", "DamageName");
+        Reg(register, "pickconfigpatios", "configpatios", "usp_Fleet_YardFacilities_Pick", "Id", "Id", "Id", true, "Id", "CreatedAtUtc", "CompanyId", "YardCode", "YardName");
+        Reg(register, "pickconfiguracionestadoresultado", "configuracionestadoresultado", "usp_Logistics_GeographicLocalities_Pick", "Id", "LocalityCode", "Name", true, "Id", "LocalityCode", "Name", "CreatedAtUtc", "CompanyId");
+        Reg(register, "pickconfiguracionfactura", "configuracionfactura", "usp_BillingCfdi_CfdiBillingDocuments_Pick", "Id", "Folio", "Folio", true, "Id", "Folio", "CreatedAtUtc", "CompanyId", "Serie");
+    }
+}

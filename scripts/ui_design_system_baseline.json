@@ -1,0 +1,29 @@
+{
+  "viewCount": 1788,
+  "totalLines": 403274,
+  "rawControls": {
+    "button": 0,
+    "input": 0,
+    "select": 0,
+    "textarea": 0,
+    "table": 0,
+    "total": 0
+  },
+  "styleLeaks": {
+    "fixedSlateWhiteLeaks": 0,
+    "hexColors": 0,
+    "rgbColors": 0,
+    "twPaletteColors": 0,
+    "darkVariants": 0,
+    "inlineStyles": 2471,
+    "arbitraryRadii": 136,
+    "arbitraryFontPx": 1183
+  },
+  "adoption": {
+    "cleanViews": 1788,
+    "viewsWithRawControls": 0,
+    "viewsWithColorLeaks": 0,
+    "viewsUsingModularEngines": 98,
+    "coreComponentInstances": 17375
+  }
+}

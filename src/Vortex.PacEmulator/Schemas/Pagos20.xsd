@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:pago20="http://www.sat.gob.mx/Pagos20"
+           targetNamespace="http://www.sat.gob.mx/Pagos20"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+  <xs:element name="Pagos">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Totales">
+          <xs:complexType>
+            <xs:attribute name="TotalRetencionesIVA" type="xs:decimal" use="optional"/>
+            <xs:attribute name="TotalRetencionesISR" type="xs:decimal" use="optional"/>
+            <xs:attribute name="TotalRetencionesIEPS" type="xs:decimal" use="optional"/>
+            <xs:attribute name="TotalTrasladosBaseIVA16" type="xs:decimal" use="optional"/>
+            <xs:attribute name="TotalTrasladosImpuestoIVA16" type="xs:decimal" use="optional"/>
+            <xs:attribute name="TotalTrasladosBaseIVA8" type="xs:decimal" use="optional"/>
+            <xs:attribute name="TotalTrasladosImpuestoIVA8" type="xs:decimal" use="optional"/>
+            <xs:attribute name="TotalTrasladosBaseIVA0" type="xs:decimal" use="optional"/>
+            <xs:attribute name="TotalTrasladosImpuestoIVA0" type="xs:decimal" use="optional"/>
+            <xs:attribute name="TotalTrasladosBaseIVAExento" type="xs:decimal" use="optional"/>
+            <xs:attribute name="MontoTotalPagos" type="xs:decimal" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Pago" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="DoctoRelacionado" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="ImpuestosDR" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="RetencionesDR" minOccurs="0">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="RetencionDR" maxOccurs="unbounded">
+                                  <xs:complexType>
+                                    <xs:attribute name="BaseDR" type="xs:decimal" use="required"/>
+                                    <xs:attribute name="ImpuestoDR" type="xs:string" use="required"/>
+                                    <xs:attribute name="TipoFactorDR" type="xs:string" use="required"/>
+                                    <xs:attribute name="TasaOCuotaDR" type="xs:decimal" use="required"/>
+                                    <xs:attribute name="ImporteDR" type="xs:decimal" use="required"/>
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element name="TrasladosDR" minOccurs="0">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="TrasladoDR" maxOccurs="unbounded">
+                                  <xs:complexType>
+                                    <xs:attribute name="BaseDR" type="xs:decimal" use="required"/>
+                                    <xs:attribute name="ImpuestoDR" type="xs:string" use="required"/>
+                                    <xs:attribute name="TipoFactorDR" type="xs:string" use="required"/>
+                                    <xs:attribute name="TasaOCuotaDR" type="xs:decimal" use="optional"/>
+                                    <xs:attribute name="ImporteDR" type="xs:decimal" use="optional"/>
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="IdDocumento" type="xs:string" use="required"/>
+                  <xs:attribute name="Serie" type="xs:string" use="optional"/>
+                  <xs:attribute name="Folio" type="xs:string" use="optional"/>
+                  <xs:attribute name="MonedaDR" type="xs:string" use="required"/>
+                  <xs:attribute name="EquivalenciaDR" type="xs:decimal" use="optional"/>
+                  <xs:attribute name="NumParcialidad" type="xs:positiveInteger" use="required"/>
+                  <xs:attribute name="ImpSaldoAnt" type="xs:decimal" use="required"/>
+                  <xs:attribute name="ImpPagado" type="xs:decimal" use="required"/>
+                  <xs:attribute name="ImpSaldoInsoluto" type="xs:decimal" use="required"/>
+                  <xs:attribute name="ObjetoImpDR" type="xs:string" use="required"/>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="ImpuestosP" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="RetencionesP" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="RetencionP" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="ImpuestoP" type="xs:string" use="required"/>
+                              <xs:attribute name="ImporteP" type="xs:decimal" use="required"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="TrasladosP" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="TrasladoP" maxOccurs="unbounded">
+                            <xs:complexType>
+                              <xs:attribute name="BaseP" type="xs:decimal" use="required"/>
+                              <xs:attribute name="ImpuestoP" type="xs:string" use="required"/>
+                              <xs:attribute name="TipoFactorP" type="xs:string" use="required"/>
+                              <xs:attribute name="TasaOCuotaP" type="xs:decimal" use="optional"/>
+                              <xs:attribute name="ImporteP" type="xs:decimal" use="optional"/>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="FechaPago" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:pattern value="\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="FormaDePagoP" type="xs:string" use="required"/>
+            <xs:attribute name="MonedaP" type="xs:string" use="required"/>
+            <xs:attribute name="TipoCambioP" type="xs:decimal" use="optional"/>
+            <xs:attribute name="Monto" type="xs:decimal" use="required"/>
+            <xs:attribute name="NumOperacion" type="xs:string" use="optional"/>
+            <xs:attribute name="RfcEmisorCtaOrd" type="xs:string" use="optional"/>
+            <xs:attribute name="NomBancoOrdExt" type="xs:string" use="optional"/>
+            <xs:attribute name="CtaOrdenante" type="xs:string" use="optional"/>
+            <xs:attribute name="RfcEmisorCtaBen" type="xs:string" use="optional"/>
+            <xs:attribute name="CtaBeneficiario" type="xs:string" use="optional"/>
+            <xs:attribute name="TipoCadPago" type="xs:string" use="optional"/>
+            <xs:attribute name="CertPago" type="xs:string" use="optional"/>
+            <xs:attribute name="CadPago" type="xs:string" use="optional"/>
+            <xs:attribute name="SelloPago" type="xs:string" use="optional"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="Version" type="xs:string" use="required" fixed="2.0"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

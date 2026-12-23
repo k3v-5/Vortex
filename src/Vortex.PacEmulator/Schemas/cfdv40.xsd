@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:cfdi="http://www.sat.gob.mx/cfd/4"
+           targetNamespace="http://www.sat.gob.mx/cfd/4"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+  <xs:simpleType name="t_FechaH">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="t_Importe">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+      <xs:fractionDigits value="6"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="t_Rfc">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-ZÑ&amp;]{3,4}\d{6}[A-Z0-9]{3}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="Comprobante">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="InformacionGlobal" minOccurs="0">
+          <xs:complexType>
+            <xs:attribute name="Periodicidad" type="xs:string" use="required"/>
+            <xs:attribute name="Meses" type="xs:string" use="required"/>
+            <xs:attribute name="Anio" type="xs:integer" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="CfdiRelacionados" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CfdiRelacionado" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="UUID" type="xs:string" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="TipoRelacion" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Emisor">
+          <xs:complexType>
+            <xs:attribute name="Rfc" type="cfdi:t_Rfc" use="required"/>
+            <xs:attribute name="Nombre" type="xs:string" use="required"/>
+            <xs:attribute name="RegimenFiscal" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:pattern value="\d{3}"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="FacAtrAdquirente" type="xs:string" use="optional"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Receptor">
+          <xs:complexType>
+            <xs:attribute name="Rfc" type="cfdi:t_Rfc" use="required"/>
+            <xs:attribute name="Nombre" type="xs:string" use="required"/>
+            <xs:attribute name="DomicilioFiscalReceptor" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:pattern value="\d{5}"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="ResidenciaFiscal" type="xs:string" use="optional"/>
+            <xs:attribute name="NumRegIdTrib" type="xs:string" use="optional"/>
+            <xs:attribute name="RegimenFiscalReceptor" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:pattern value="\d{3}"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+            <xs:attribute name="UsoCFDI" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:string">
+                  <xs:pattern value="[A-Z]{1,2}\d{2}"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Conceptos">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Concepto" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="Impuestos" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element name="Traslados" minOccurs="0">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="Traslado" maxOccurs="unbounded">
+                                  <xs:complexType>
+                                    <xs:attribute name="Base" type="cfdi:t_Importe" use="required"/>
+                                    <xs:attribute name="Impuesto" type="xs:string" use="required"/>
+                                    <xs:attribute name="TipoFactor" type="xs:string" use="required"/>
+                                    <xs:attribute name="TasaOCuota" type="xs:decimal" use="optional"/>
+                                    <xs:attribute name="Importe" type="cfdi:t_Importe" use="optional"/>
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                          <xs:element name="Retenciones" minOccurs="0">
+                            <xs:complexType>
+                              <xs:sequence>
+                                <xs:element name="Retencion" maxOccurs="unbounded">
+                                  <xs:complexType>
+                                    <xs:attribute name="Base" type="cfdi:t_Importe" use="required"/>
+                                    <xs:attribute name="Impuesto" type="xs:string" use="required"/>
+                                    <xs:attribute name="TipoFactor" type="xs:string" use="required"/>
+                                    <xs:attribute name="TasaOCuota" type="xs:decimal" use="required"/>
+                                    <xs:attribute name="Importe" type="cfdi:t_Importe" use="required"/>
+                                  </xs:complexType>
+                                </xs:element>
+                              </xs:sequence>
+                            </xs:complexType>
+                          </xs:element>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                  <xs:attribute name="ClaveProdServ" type="xs:string" use="required"/>
+                  <xs:attribute name="NoIdentificacion" type="xs:string" use="optional"/>
+                  <xs:attribute name="Cantidad" type="xs:decimal" use="required"/>
+                  <xs:attribute name="ClaveUnidad" type="xs:string" use="required"/>
+                  <xs:attribute name="Unidad" type="xs:string" use="optional"/>
+                  <xs:attribute name="Descripcion" type="xs:string" use="required"/>
+                  <xs:attribute name="ValorUnitario" type="cfdi:t_Importe" use="required"/>
+                  <xs:attribute name="Importe" type="cfdi:t_Importe" use="required"/>
+                  <xs:attribute name="Descuento" type="cfdi:t_Importe" use="optional"/>
+                  <xs:attribute name="ObjetoImp" use="required">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:pattern value="0[1-5]"/>
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:attribute>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Impuestos" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Retenciones" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="Retencion" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:attribute name="Impuesto" type="xs:string" use="required"/>
+                        <xs:attribute name="Importe" type="cfdi:t_Importe" use="required"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="Traslados" minOccurs="0">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="Traslado" maxOccurs="unbounded">
+                      <xs:complexType>
+                        <xs:attribute name="Base" type="cfdi:t_Importe" use="required"/>
+                        <xs:attribute name="Impuesto" type="xs:string" use="required"/>
+                        <xs:attribute name="TipoFactor" type="xs:string" use="required"/>
+                        <xs:attribute name="TasaOCuota" type="xs:decimal" use="optional"/>
+                        <xs:attribute name="Importe" type="cfdi:t_Importe" use="optional"/>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+            <xs:attribute name="TotalImpuestosRetenidos" type="cfdi:t_Importe" use="optional"/>
+            <xs:attribute name="TotalImpuestosTrasladados" type="cfdi:t_Importe" use="optional"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Complemento" minOccurs="0" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence minOccurs="0" maxOccurs="unbounded">
+              <xs:any namespace="##other" processContents="strict" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Addenda" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence minOccurs="0" maxOccurs="unbounded">
+              <xs:any namespace="##any" processContents="lax" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="Version" type="xs:string" use="required" fixed="4.0"/>
+      <xs:attribute name="Serie" type="xs:string" use="optional"/>
+      <xs:attribute name="Folio" type="xs:string" use="optional"/>
+      <xs:attribute name="Fecha" type="cfdi:t_FechaH" use="required"/>
+      <xs:attribute name="Sello" type="xs:string" use="required"/>
+      <xs:attribute name="FormaPago" type="xs:string" use="optional"/>
+      <xs:attribute name="NoCertificado" use="required">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{20}"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="Certificado" type="xs:string" use="required"/>
+      <xs:attribute name="CondicionesDePago" type="xs:string" use="optional"/>
+      <xs:attribute name="SubTotal" type="cfdi:t_Importe" use="required"/>
+      <xs:attribute name="Descuento" type="cfdi:t_Importe" use="optional"/>
+      <xs:attribute name="Moneda" use="required">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{3}"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="TipoCambio" type="xs:decimal" use="optional"/>
+      <xs:attribute name="Total" type="cfdi:t_Importe" use="required"/>
+      <xs:attribute name="TipoDeComprobante" use="required">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="I"/>
+            <xs:enumeration value="E"/>
+            <xs:enumeration value="T"/>
+            <xs:enumeration value="N"/>
+            <xs:enumeration value="P"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="Exportacion" use="required">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="0[1-4]"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="MetodoPago" use="optional">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="PUE"/>
+            <xs:enumeration value="PPD"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="LugarExpedicion" use="required">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="\d{5}"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="Confirmacion" type="xs:string" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vortex ERP Launcher</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="icon.svg" alt="Vortex" />
+        <div>
+          <div class="brand-title">Vortex ERP</div>
+          <div class="brand-sub" data-i18n="brandSub">LAUNCHER DESKTOP</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-view="home"><span data-i18n="navHome">Inicio</span></button>
+        <button class="nav-btn" data-view="setup">
+          <span data-i18n="navSetup">Setup y Reparación</span>
+          <span class="nav-dot" id="setupBadge">0</span>
+        </button>
+        <button class="nav-btn" data-view="users"><span data-i18n="navUsers">Usuarios Demo</span></button>
+        <button class="nav-btn" data-view="advanced"><span data-i18n="navAdv">Avanzado y Logs</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="git-pill" id="gitPill">—</div>
+        <div class="card-sub" id="appVersion" style="font-family:var(--font-mono);font-size:10px;padding:0 4px;">v1.0.0</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="repo-chip" id="repoChip"><span id="repoPathText">—</span></div>
+        <div class="topbar-actions">
+          <button class="btn btn-sm" id="btnRefresh" data-i18n="refresh">Verificar</button>
+          <div class="seg" role="group" aria-label="Language">
+            <button data-lang="es" class="active">ES</button>
+            <button data-lang="en">EN</button>
+          </div>
+          <button class="btn btn-sm" id="btnTheme">Oscuro</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <div class="alert crit hidden" id="repoAlert"><span data-i18n="repoInvalid"></span><button class="btn btn-sm" id="btnBrowseTop" data-i18n="browse"></button></div>
+        <div class="alert crit hidden" id="serviceErrorAlert" style="flex-wrap:wrap;">
+          <span id="serviceErrorText" style="flex:1;min-width:260px;font-family:var(--font-mono);font-size:11px;word-break:break-word;"></span>
+          <div class="launch-actions">
+            <button class="btn btn-sm" id="btnErrRetryApi" data-i18n="btnRetryApi"></button>
+            <button class="btn btn-sm btn-primary" id="btnErrFallbackMem" data-i18n="btnTryInMemory"></button>
+            <button class="btn btn-sm" id="btnErrLogs" data-i18n="btnViewLogs"></button>
+          </div>
+        </div>
+        <div class="alert hidden" id="setupAlert"><span id="setupAlertText"></span><button class="btn btn-sm" id="btnGoSetup" data-i18n="goSetup"></button></div>
+
+        <!-- VIEW: HOME -->
+        <section class="view active" id="view-home">
+          <div class="health-grid" id="healthGrid"></div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title" data-i18n="readinessTitle">Preparación del Equipo</div>
+                <div class="card-sub" id="readinessSub">—</div>
+              </div>
+              <span class="badge cryo" id="readinessPct">0%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="readinessBar" style="width:0%"></div></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title" data-i18n="presetsTitle">Modos de Ejecución</div>
+                <div class="card-sub" data-i18n="presetsSub"></div>
+              </div>
+              <button class="btn btn-sm" id="btnRepairQuick" data-i18n="btnRepairQuick"></button>
+            </div>
+            <div class="preset-grid" id="presetGrid"></div>
+            <div class="launch-bar">
+              <label class="check-inline">
+                <input type="checkbox" id="chkAutoOpen" checked />
+                <span data-i18n="autoOpen"></span>
+              </label>
+              <div class="launch-actions">
+                <button class="btn" id="btnOpenUi" data-i18n="btnOpenUi"></button>
+                <button class="btn" id="btnOpenApi" data-i18n="btnOpenApi"></button>
+                <button class="btn btn-danger" id="btnStop" data-i18n="btnStop"></button>
+                <button class="btn btn-primary btn-lg" id="btnStart"><span id="btnStartLabel" data-i18n="btnStart"></span></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: SETUP & REPAIR -->
+        <section class="view" id="view-setup">
+          <div class="stepper" id="wizardStepper">
+            <div class="step" id="step1"><div class="step-num">1</div><div><div class="step-label" data-i18n="step1Title"></div><div class="step-desc" data-i18n="step1Desc"></div></div></div>
+            <div class="step" id="step2"><div class="step-num">2</div><div><div class="step-label" data-i18n="step2Title"></div><div class="step-desc" data-i18n="step2Desc"></div></div></div>
+            <div class="step" id="step3"><div class="step-num">3</div><div><div class="step-label" data-i18n="step3Title"></div><div class="step-desc" data-i18n="step3Desc"></div></div></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div><div class="card-title" data-i18n="installTitle"></div><div class="card-sub" data-i18n="installSub"></div></div>
+              <button class="btn btn-primary" id="btnInstall" data-i18n="btnInstall"></button>
+            </div>
+            <div class="pkg-list" id="pkgList"></div>
+            <label class="check-inline" style="margin-top:10px;">
+              <input type="checkbox" id="chkPullOllama" />
+              <span data-i18n="pullOllama"></span>
+            </label>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div><div class="card-title" data-i18n="envTitle"></div><div class="card-sub" data-i18n="envSub"></div></div>
+            </div>
+            <div class="input-row">
+              <input type="password" id="txtSeedPw" />
+              <button class="btn" id="btnGenPw" data-i18n="btnGenPw"></button>
+              <button class="btn btn-primary" id="btnPrepare" data-i18n="btnPrepare"></button>
+              <button class="btn" id="btnRegenEnv" data-i18n="btnRegenEnv"></button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div class="card-title" data-i18n="diagTitle"></div></div>
+            <table>
+              <thead><tr><th data-i18n="colStatus"></th><th data-i18n="colTool"></th><th data-i18n="colDetail"></th></tr></thead>
+              <tbody id="diagBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW: DEMO USERS -->
+        <section class="view" id="view-users">
+          <div class="card">
+            <div class="card-head">
+              <div><div class="card-title" data-i18n="usersTitle"></div><div class="card-sub" data-i18n="usersSub"></div></div>
+            </div>
+            <div class="input-row" style="margin-bottom:14px;">
+              <span class="card-sub" data-i18n="seedLabel" style="white-space:nowrap;"></span>
+              <input type="password" id="txtDemoPwDisplay" readonly value="••••••••••••" />
+              <button class="btn" id="btnToggleDemoPw" data-i18n="btnReveal"></button>
+              <button class="btn btn-primary" id="btnCopyDemoPw" data-i18n="btnCopy"></button>
+            </div>
+            <table>
+              <thead><tr><th data-i18n="colUser"></th><th data-i18n="colRole"></th><th data-i18n="colScope"></th><th data-i18n="colEmail"></th><th></th></tr></thead>
+              <tbody id="usersBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- VIEW: ADVANCED & LOGS -->
+        <section class="view" id="view-advanced">
+          <div class="two-col">
+            <div class="card">
+              <div class="card-head"><div class="card-title" data-i18n="advPathTitle"></div></div>
+              <div class="input-row" style="margin-bottom:10px;">
+                <input type="text" id="txtRepoAdv" readonly />
+                <button class="btn" id="btnBrowseAdv" data-i18n="browse"></button>
+                <button class="btn" id="btnOpenFolder" data-i18n="openFolder"></button>
+              </div>
+              <div class="card-sub" id="gitDetailAdv" style="font-family:var(--font-mono);font-size:11px;">—</div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><div class="card-title" data-i18n="advDockerTitle"></div></div>
+              <div class="profile-row">
+                <label class="check-inline"><input type="checkbox" class="docker-prof" value="core" checked /><span>core</span></label>
+                <label class="check-inline"><input type="checkbox" class="docker-prof" value="integrations" /><span>integrations</span></label>
+                <label class="check-inline"><input type="checkbox" class="docker-prof" value="observability" /><span>observability</span></label>
+                <label class="check-inline"><input type="checkbox" class="docker-prof" value="devtools" /><span>devtools</span></label>
+              </div>
+              <div class="card-sub" style="margin-top:10px;color:var(--warn-text);" data-i18n="dockerNote"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title" data-i18n="logTitle"></div>
+              <div class="launch-actions">
+                <button class="btn btn-sm" id="btnRebuildApi" data-i18n="btnRebuildApi"></button>
+                <div class="seg" id="logFilter">
+                  <button data-filter="all" class="active" data-i18n="logAll"></button>
+                  <button data-filter="issues" data-i18n="logWarnErr"></button>
+                </div>
+                <button class="btn btn-sm" id="btnClearLog" data-i18n="btnClear"></button>
+              </div>
+            </div>
+            <div class="log-box" id="logBox"></div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="status-bar">
+        <span id="statusText">Listo</span>
+        <span id="runtimeMeta">—</span>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="i18n.js"></script>
+  <script src="renderers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

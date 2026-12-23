@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Vortex.Api/Vortex.Api.csproj" />
+    <Project Path="src/Vortex.Application/Vortex.Application.csproj" />
+    <Project Path="src/Vortex.Common/Vortex.Common.csproj" />
+    <Project Path="src/Vortex.Domain/Vortex.Domain.csproj" />
+    <Project Path="src/Vortex.Infrastructure/Vortex.Infrastructure.csproj" />
+    <Project Path="src/Vortex.PacEmulator/Vortex.PacEmulator.csproj" />
+  </Folder>
+  <Folder Name="/microservices/">
+    <Project Path="src/Microservices/Vortex.Integrations.Banking/Vortex.Integrations.Banking.csproj" />
+    <Project Path="src/Microservices/Vortex.Integrations.Edi/Vortex.Integrations.Edi.csproj" />
+    <Project Path="src/Microservices/Vortex.Integrations.Fuel/Vortex.Integrations.Fuel.csproj" />
+    <Project Path="src/Microservices/Vortex.Integrations.Maps/Vortex.Integrations.Maps.csproj" />
+    <Project Path="src/Microservices/Vortex.Integrations.Messaging/Vortex.Integrations.Messaging.csproj" />
+    <Project Path="src/Microservices/Vortex.Integrations.Telemetry/Vortex.Integrations.Telemetry.csproj" />
+    <Project Path="src/Microservices/Vortex.Integrations.Tolls/Vortex.Integrations.Tolls.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Vortex.Tests/Vortex.Tests.csproj" />
+  </Folder>
+</Solution>

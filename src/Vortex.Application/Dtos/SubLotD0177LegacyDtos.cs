@@ -1,0 +1,206 @@
+using System;
+using System.Collections.Generic;
+
+namespace Vortex.Application.Dtos;
+
+// ─── abcNominaPercepcionGlobal.aspx (L345) ───
+
+public record SavePayrollGlobalPerceptionLegacyRequest(
+    int Id,
+    int CompanyId,
+    string User,
+    string CodigoNomina,
+    string Concepto,
+    string? CuentaContable,
+    int IdCuenta,
+    bool EsFiscal,
+    string? CodigoSat,
+    int IdCodigoSat,
+    string Estatus,
+    bool ManipularEnRecibo,
+    bool ConceptoDefault,
+    string? Observaciones,
+    decimal Tope,
+    string TipoTope,
+    decimal Excento,
+    string TipoExcento,
+    bool PrevisionSocial,
+    bool NoIntegraVariabilidad,
+    bool IntegraCompletoVariabilidad,
+    bool EsBonoFijo,
+    decimal ImporteFijo,
+    bool EsOtrosPagos,
+    bool NoIntegraISN,
+    bool IntegraCompletoISN);
+
+public record PayrollGlobalPerceptionLegacyDto(
+    int Id,
+    int CompanyId,
+    string CodigoNomina,
+    string Concepto,
+    string? CuentaContable,
+    int IdCuenta,
+    bool EsFiscal,
+    string? CodigoSat,
+    int IdCodigoSat,
+    string Estatus,
+    bool ManipularEnRecibo,
+    bool ConceptoDefault,
+    string? Observaciones,
+    decimal Tope,
+    string TipoTope,
+    decimal Excento,
+    string TipoExcento,
+    bool PrevisionSocial,
+    bool NoIntegraVariabilidad,
+    bool IntegraCompletoVariabilidad,
+    bool EsBonoFijo,
+    decimal ImporteFijo,
+    bool EsOtrosPagos,
+    bool NoIntegraISN,
+    bool IntegraCompletoISN,
+    string Message);
+
+public record CalculatePerceptionTopResultDto(
+    decimal Monto,
+    string Tipo,
+    decimal FactorAplicado,
+    decimal Resultado);
+
+// ─── abcNominaPeriodicidad.aspx (L346) ───
+
+public record SavePayrollPeriodicityLegacyRequest(
+    int Id,
+    int CompanyId,
+    string User,
+    string Codigo,
+    string Nombre,
+    DateTime? InicioVigencia,
+    DateTime? FinVigencia);
+
+public record PayrollPeriodicityLegacyDto(
+    int Id,
+    int CompanyId,
+    string Codigo,
+    string Nombre,
+    DateTime? InicioVigencia,
+    DateTime? FinVigencia,
+    string Message);
+
+// ─── abcNominaPeriodosEmpresa.aspx (L348) & abcNominaPeriodosEmpresaMasivo.aspx (L349) ───
+
+public record SavePayrollCompanyPeriodLegacyRequest(
+    int Id,
+    int CompanyId,
+    string User,
+    int IdNominaTipoPeriodo,
+    string TipoPeriodoNombre,
+    int Ejercicio,
+    int Mes,
+    string Periodo,
+    DateTime FechaInicio,
+    DateTime FechaFin,
+    DateTime FechaPago,
+    bool EsInicioMes,
+    bool EsFinMes,
+    bool EsInicioBimestre,
+    bool EsFinBimestre,
+    bool EsInicioEjercicio,
+    bool EsFinEjercicio,
+    int Bimestre,
+    int DiasAnio,
+    int DiasBimestre,
+    bool EsAguinaldo,
+    bool Asimilado,
+    bool Ptu,
+    bool CalculaImpuestos,
+    bool TablaMensual,
+    bool TablaSemanal,
+    bool NoFiscal,
+    string? PeriodicidadPago,
+    int IdTipoPeriocidadPagoSat,
+    string? TipoCalculoIsr,
+    decimal RentaNetaPtu,
+    decimal PorcentajeParticipacionPtu,
+    int IdTipoNomina,
+    bool NoGeneraProvision);
+
+public record PayrollCompanyPeriodLegacyDto(
+    int Id,
+    int CompanyId,
+    int IdNominaTipoPeriodo,
+    string TipoPeriodoNombre,
+    int Ejercicio,
+    int Mes,
+    string Periodo,
+    DateTime FechaInicio,
+    DateTime FechaFin,
+    DateTime FechaPago,
+    bool EsInicioMes,
+    bool EsFinMes,
+    bool EsInicioBimestre,
+    bool EsFinBimestre,
+    bool EsInicioEjercicio,
+    bool EsFinEjercicio,
+    int Bimestre,
+    int DiasAnio,
+    int DiasBimestre,
+    bool EsAguinaldo,
+    bool Asimilado,
+    bool Ptu,
+    bool CalculaImpuestos,
+    bool TablaMensual,
+    bool TablaSemanal,
+    bool NoFiscal,
+    string? PeriodicidadPago,
+    int IdTipoPeriocidadPagoSat,
+    string? TipoCalculoIsr,
+    decimal RentaNetaPtu,
+    decimal PorcentajeParticipacionPtu,
+    int IdTipoNomina,
+    bool NoGeneraProvision,
+    string? BatchToken,
+    bool ModificaCampo,
+    bool HasActiveReceipts,
+    bool HasAuthorizedOrPaidReceipts,
+    string Estatus,
+    string Message);
+
+public record GenerateMassiveCompanyPeriodsLegacyRequest(
+    int CompanyId,
+    string User,
+    int IdNominaTipoPeriodo,
+    string TipoPeriodoNombre,
+    DateTime? FechaInicio,
+    int DiasPeriodo,
+    int PeriodoInicial,
+    int? MaxPeriodos,
+    bool EsAguinaldo,
+    bool Asimilado,
+    bool Ptu,
+    bool CalculaImpuestos,
+    bool TablaMensual,
+    bool TablaSemanal,
+    bool NoFiscal,
+    string? PeriodicidadPago,
+    int IdTipoPeriocidadPagoSat,
+    string? TipoCalculoIsr,
+    decimal RentaNetaPtu,
+    decimal PorcentajeParticipacionPtu,
+    int IdTipoNomina,
+    bool NoGeneraProvision);
+
+public record PayrollMassivePeriodTokenLegacyDto(
+    string Token,
+    int CompanyId,
+    int PeriodCount,
+    int Ejercicio,
+    string TipoPeriodoNombre,
+    DateTime FechaInicio,
+    DateTime FechaFin);
+
+public record GenerateMassiveCompanyPeriodsResultDto(
+    string Token,
+    int GeneratedCount,
+    IReadOnlyList<PayrollCompanyPeriodLegacyDto> Periods,
+    string Message);
