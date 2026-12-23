@@ -24,7 +24,7 @@ jobs:
         env:
           POSTGRES_DB: vortex_db
           POSTGRES_USER: vortex_user
-          POSTGRES_PASSWORD: ci_local_test_password
+          POSTGRES_PASSWORD: ${{ secrets.CI_POSTGRES_PASSWORD || 'test' }}
         ports:
           - 5432:5432
         options: >-
@@ -44,7 +44,7 @@ jobs:
       - name: Run full test suite
         env:
           SEED_DEFAULT_PASSWORD: ${{ secrets.CI_SEED_DEFAULT_PASSWORD || 'CiTestSeed2026!' }}
-          Database__ConnectionString: Host=localhost;Port=5432;Database=vortex_db;Username=vortex_user;Password=ci_local_test_password;Include Error Detail=true;
+          Database__ConnectionString: Host=localhost;Port=5432;Database=vortex_db;Username=vortex_user;Password=${{ secrets.CI_POSTGRES_PASSWORD || 'test' }};Include Error Detail=true;
         run: dotnet test Vortex.sln --no-build --configuration Release --verbosity minimal
 
   frontend:

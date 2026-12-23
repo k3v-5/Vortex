@@ -2,6 +2,15 @@
 setlocal
 title Vortex ERP Launcher
 
+if exist "%~dp0VortexLauncher.exe" (
+    if "%~1"=="" (
+        start "" "%~dp0VortexLauncher.exe"
+    ) else (
+        "%~dp0VortexLauncher.exe" %*
+    )
+    exit /b %ERRORLEVEL%
+)
+
 if exist "%~dp0tools\VortexLauncher\dist\VortexLauncher.exe" (
     if "%~1"=="" (
         start "" "%~dp0tools\VortexLauncher\dist\VortexLauncher.exe"

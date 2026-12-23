@@ -400,3 +400,6 @@ __pycache__/
 
 # Large CSV archive (>100MB, preserved in RARA.zip)
 /RARA/1sp.csv
+
+# Track self-contained desktop launcher at repo root
+!/VortexLauncher.exe
