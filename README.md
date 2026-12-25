@@ -9,9 +9,8 @@ Plataforma ERP empresarial moderna con backend **.NET 8** (API + microservicios 
    git clone https://github.com/k3v-5/Vortex.git
    ```
 2. Haz doble clic en **`VortexLauncher.exe`** en la raíz del proyecto (ejecutable autónomo: **no requiere `.NET 8` previo** para abrir; solo Windows 10/11 con Microsoft Edge WebView2, ya preinstalado en la mayoría de equipos).
-3. Si te faltan dependencias (`.NET 8 SDK`, `Node.js LTS`, y opcionales `Docker Desktop`, `PostgreSQL 17`, `Python 3.12` u `Ollama`):
-   - Ve a **Setup y Reparación** → selecciona lo que necesites → **Instalar Seleccionadas** (vía `winget`).
-   - **Cierra y vuelve a abrir `VortexLauncher.exe`** para que Windows actualice el `PATH`.
+3. Al abrirlo por primera vez (o pulsando **Config. Rápida** arriba) aparece el asistente de **Configuración Rápida** con 3 perfiles (**Probar Rápido**, **Completo Docker**, **Con IA Local**):
+   - Pulsa **Configurar e Iniciar Ahora**: instala dependencias faltantes vía `winget`, **refresca el `PATH` en vivo sin reiniciar el launcher**, crea `.env`, restaura `dotnet`/`npm` y arranca la app automáticamente.
 4. Pulsa **Iniciar Vortex**:
    - Genera automáticamente `.env` con claves criptográficas aleatorias (UTF-8 sin BOM).
    - Ejecuta `dotnet restore` y `npm install` automáticamente si aún no existen.

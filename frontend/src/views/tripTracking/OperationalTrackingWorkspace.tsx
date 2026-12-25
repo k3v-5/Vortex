@@ -62,14 +62,14 @@ export const OperationalTrackingWorkspace: React.FC<OperationalTrackingWorkspace
   );
 
   const tabItems = [
-    { id: 'active-trips', label: 'Torre de Seguimiento', count: ops.summary?.inTransitTrips ?? ops.trips.length },
+    { id: 'active-trips', label: 'Torre de Seguimiento', count: ops.summary?.activeTrips ?? ops.trips.length },
     { id: 'reefer-telemetry', label: 'Cadena de Frío (Thermos)', count: ops.summary?.refrigeratedTripsInTransit ?? 0 },
     {
       id: 'checkpoints-events',
       label: 'Bitácoras & Escalas',
       count: ops.trips.reduce((acc, t) => acc + (t.currentOdometerKm ? 1 : 0), 0),
     },
-    { id: 'incidents-deviations', label: 'Incidencias & Desvíos', count: ops.summary?.pendingObservations ?? 0 },
+    { id: 'incidents-deviations', label: 'Incidencias & Desvíos', count: ops.summary?.unresolvedIncidents ?? 0 },
     { id: 'browsers-lookups', label: 'Navegadores & Consultas' },
   ];
 
@@ -128,28 +128,28 @@ export const OperationalTrackingWorkspace: React.FC<OperationalTrackingWorkspace
         <VortexKpiCard
           code="SEG-01"
           title="Viajes en Tránsito"
-          value={ops.summary?.inTransitTrips ?? 0}
-          delta={`${ops.summary?.totalTrips ?? ops.trips.length} totales`}
+          value={ops.summary?.activeTrips ?? 0}
+          delta={`${ops.trips.length} totales`}
           deltaStatus="ok"
         />
         <VortexKpiCard
           code="SEG-02"
           title={t('Cadena de Frío Activa')}
           value={ops.summary?.refrigeratedTripsInTransit ?? 0}
-          delta={`${ops.summary?.temperatureAlertsActive ?? 0} alertas`}
-          deltaStatus={ops.summary?.temperatureAlertsActive ? 'crit' : 'cryo'}
+          delta={`${(ops.summary?.totalOdometerKmRecorded ?? 0).toLocaleString()} km`}
+          deltaStatus={ops.summary?.refrigeratedTripsInTransit ? 'cryo' : 'ok'}
         />
         <VortexKpiCard
           code="SEG-03"
           title={t('Incidencias & Alertas')}
-          value={ops.summary?.pendingObservations ?? 0}
+          value={ops.summary?.unresolvedIncidents ?? 0}
           delta="Pendientes"
-          deltaStatus={ops.summary?.pendingObservations ? 'warn' : 'ok'}
+          deltaStatus={ops.summary?.unresolvedIncidents ? 'warn' : 'ok'}
         />
         <VortexKpiCard
           code="SEG-04"
           title="Viajes Concluidos Hoy"
-          value={ops.summary?.completedTripsToday ?? 0}
+          value={ops.summary?.routesCompletedToday ?? 0}
           delta="Completados"
           deltaStatus="ok"
         />

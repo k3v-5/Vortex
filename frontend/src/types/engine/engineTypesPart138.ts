@@ -215,14 +215,9 @@ export interface TripLogDetailDto {
 }
 
 export interface OperationalTrackingSummaryDto {
-  totalTrips: number;
-  inTransitTrips: number;
-  scheduledTrips: number;
-  loadingTrips: number;
-  unloadingTrips: number;
-  stoppedTrips: number;
-  completedTripsToday: number;
+  activeTrips: number;
   refrigeratedTripsInTransit: number;
-  temperatureAlertsActive: number;
-  pendingObservations: number;
+  unresolvedIncidents: number;
+  routesCompletedToday: number;
+  totalOdometerKmRecorded: number;
 }

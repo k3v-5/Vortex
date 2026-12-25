@@ -22,6 +22,9 @@ function Invoke-VortexInstallSelected {
             if ($LASTEXITCODE -ne 0) { LogLine "[AVISO] winget retorno codigo $LASTEXITCODE para $id." }
         }
         if ($doOllama) {
+            $mPath = [Environment]::GetEnvironmentVariable("PATH", "Machine")
+            $uPath = [Environment]::GetEnvironmentVariable("PATH", "User")
+            if ($mPath -or $uPath) { $env:PATH = (@($mPath, $uPath, $env:PATH) -join ";") }
             if (Get-Command ollama -ErrorAction SilentlyContinue) {
                 foreach ($m in @("nomic-embed-text", "qwen2.5:3b")) {
                     LogLine "Descargando modelo Ollama $m..."
@@ -31,7 +34,7 @@ function Invoke-VortexInstallSelected {
                 LogLine "Ollama no esta en PATH todavia. Reinicia el lanzador tras instalarlo."
             }
         }
-        "Instalacion finalizada. Si instalaste SDK/Node/Docker, reinicia el lanzador para actualizar PATH."
+        "Instalacion finalizada. PATH actualizado en la siguiente ejecucion (si no aparece, reinicia el lanzador)."
     }
 }
 
@@ -77,35 +80,53 @@ function Invoke-VortexStartMode {
     if ($envRes.Created) { & $LogFn "Archivo .env creado automaticamente con claves aleatorias." }
     Import-VortexDotEnv
 
-    if ($Mode -eq "DockerFull") {
-        $dockerArgs = Build-VortexDockerArgs -Profiles $DockerProfiles -BuildImages
-        & $StartJobFn "Docker Compose ($($DockerProfiles -join ', '))" @($RepoRoot, $dockerArgs, $LogFile) {
-            param($root, $dArgs, $logPath)
-            function LogLine([string]$m) { Add-Content -LiteralPath $logPath -Value "[$(Get-Date -Format 'HH:mm:ss')] $m" }
-            Push-Location $root
-            LogLine "Ejecutando: docker $($dArgs -join ' ')"
-            & docker @dArgs 2>&1 | ForEach-Object { LogLine "  $_" }
-            Pop-Location
-            "Docker Compose iniciado. Frontend: http://localhost:3000 (nota: observability usa Grafana en :3000)."
-        }
-        return
-    }
+    $mPath = [Environment]::GetEnvironmentVariable("PATH", "Machine")
+    $uPath = [Environment]::GetEnvironmentVariable("PATH", "User")
+    if ($mPath -or $uPath) { $env:PATH = (@($mPath, $uPath, $env:PATH) -join ";") }
 
-    if ($Mode -eq "DockerPg") {
-        & $LogFn "Levantando contenedor PostgreSQL 17 + pgvector..."
-        Push-Location $RepoRoot
-        & docker compose up -d postgres 2>&1 | ForEach-Object { & $LogFn "  $_" }
-        Pop-Location
-        if ($LASTEXITCODE -ne 0) {
-            & $LogFn "ERROR: No se pudo iniciar el contenedor postgres. Verifica Docker Desktop."
+    $effectiveMode = $Mode
+    if ($effectiveMode -eq "DockerFull") {
+        if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
+            & $LogFn "AVISO: Docker no esta instalado; cambiando automaticamente a modo InMemory."
+            $effectiveMode = "InMemory"
+        } else {
+            $dockerArgs = Build-VortexDockerArgs -Profiles $DockerProfiles -BuildImages
+            & $StartJobFn "Docker Compose ($($DockerProfiles -join ', '))" @($RepoRoot, $dockerArgs, $LogFile) {
+                param($root, $dArgs, $logPath)
+                function LogLine([string]$m) { Add-Content -LiteralPath $logPath -Value "[$(Get-Date -Format 'HH:mm:ss')] $m" }
+                Push-Location $root
+                LogLine "Ejecutando: docker $($dArgs -join ' ')"
+                & docker @dArgs 2>&1 | ForEach-Object { LogLine "  $_" }
+                Pop-Location
+                "Docker Compose iniciado. Frontend: http://localhost:3000 (nota: observability usa Grafana en :3000)."
+            }
             return
         }
-        $env:Database__Provider = "PostgreSQL"
-        $env:Database__UseInMemoryDatabase = "false"
-        $env:Database__ConnectionString = $env:DATABASE_CONNECTION_STRING
     }
-    elseif ($Mode -eq "LocalPg") {
-        if (-not (Test-VortexTcpPort -Port 5432)) {
+
+    if ($effectiveMode -eq "DockerPg") {
+        if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
+            & $LogFn "AVISO: Docker no esta instalado; cambiando automaticamente a modo InMemory."
+            $effectiveMode = "InMemory"
+        } else {
+            & $LogFn "Levantando contenedor PostgreSQL 17 + pgvector..."
+            Push-Location $RepoRoot
+            & docker compose up -d postgres 2>&1 | ForEach-Object { & $LogFn "  $_" }
+            Pop-Location
+            if ($LASTEXITCODE -ne 0) {
+                & $LogFn "AVISO: Docker postgres no pudo iniciar; cambiando automaticamente a modo InMemory."
+                $effectiveMode = "InMemory"
+            } else {
+                $env:Database__Provider = "PostgreSQL"
+                $env:Database__UseInMemoryDatabase = "false"
+                $env:Database__AutoEnsureCreated = "true"
+                $env:Database__ConnectionString = $env:DATABASE_CONNECTION_STRING
+            }
+        }
+    }
+    if ($effectiveMode -eq "LocalPg") {
+        $pgReady = Test-VortexTcpPort -Port 5432
+        if (-not $pgReady) {
             $pgBin = Find-VortexLocalPgBin
             $pgData = Get-VortexLocalPgDataDir
             if ($pgBin -and (Test-Path (Join-Path $pgData "PG_VERSION"))) {
@@ -115,39 +136,42 @@ function Invoke-VortexStartMode {
                 & $pgCtl -D $pgData -l $pgLog -o "-p 5432" start 2>&1 | ForEach-Object { & $LogFn "  $_" }
                 $State.StartedLocalPg = $true
                 for ($w = 0; $w -lt 15; $w++) {
-                    if (Test-VortexTcpPort -Port 5432) { break }
+                    if (Test-VortexTcpPort -Port 5432) { $pgReady = $true; break }
                     Start-Sleep -Seconds 1
                 }
-                if (-not (Test-VortexTcpPort -Port 5432)) {
-                    & $LogFn "AVISO: PostgreSQL 17 aun no responde en :5432; revisa $pgLog."
-                }
-            } else {
-                & $LogFn "No se detecto PostgreSQL 17 local en :5432. Selecciona InMemory o Docker solo BD."
-                return
             }
         }
-        $env:Database__Provider = "PostgreSQL"
-        $env:Database__UseInMemoryDatabase = "false"
-        $env:Database__ConnectionString = $env:DATABASE_CONNECTION_STRING
+        if ($pgReady) {
+            $env:Database__Provider = "PostgreSQL"
+            $env:Database__UseInMemoryDatabase = "false"
+            $env:Database__AutoEnsureCreated = "true"
+            $env:Database__ConnectionString = $env:DATABASE_CONNECTION_STRING
+        } else {
+            & $LogFn "AVISO: PostgreSQL 17 local no esta disponible (nota: el paquete winget no incluye pgvector). Cambiando a InMemory."
+            $effectiveMode = "InMemory"
+        }
     }
-    else {
+    if ($effectiveMode -eq "InMemory") {
         $env:Database__Provider = "InMemory"
         $env:Database__UseInMemoryDatabase = "true"
         $env:Database__AutoEnsureCreated = "false"
-        & $LogFn "Modo Test Rapido (InMemory) seleccionado."
+        & $LogFn "Modo Test Rapido (InMemory) activo."
     }
 
     $env:ASPNETCORE_ENVIRONMENT = "Development"
     if ($env:JWT_SIGNING_KEY) { $env:Jwt__SigningKey = $env:JWT_SIGNING_KEY }
     if ($env:SEED_DEFAULT_PASSWORD) { $env:Seed__DefaultPassword = $env:SEED_DEFAULT_PASSWORD }
     $env:Database__SeedDemoData = "true"
+    $env:Seed__DemoData = "true"
     $env:Pac__Provider = "Sandbox"
     $env:Pac__Environment = "Sandbox"
 
     $apiProj = Join-Path $RepoRoot "src\Vortex.Api\Vortex.Api.csproj"
+    $apiDll = Join-Path $RepoRoot "src\Vortex.Api\bin\Debug\net8.0\Vortex.Api.dll"
+    $runArgs = if (Test-Path $apiDll) { @("run", "--no-build", "--project", $apiProj, "--launch-profile", "http") } else { @("run", "--project", $apiProj, "--launch-profile", "http") }
     $feDir = Join-Path $RepoRoot "frontend"
-    & $LogFn "Iniciando Backend (:5175) y Frontend Vite (:3000)..."
-    $State.ApiProc = Start-Process -FilePath "dotnet" -ArgumentList @("run", "--project", $apiProj, "--launch-profile", "http") -WorkingDirectory $RepoRoot -PassThru
+    & $LogFn "Iniciando Backend (:5175, $effectiveMode) y Frontend Vite (:3000)..."
+    $State.ApiProc = Start-Process -FilePath "dotnet" -ArgumentList $runArgs -WorkingDirectory $RepoRoot -PassThru
     $State.FrontendProc = Start-Process -FilePath "cmd.exe" -ArgumentList @("/c", "npm run dev") -WorkingDirectory $feDir -PassThru
     & $LogFn "Backend PID=$($State.ApiProc.Id) | Frontend PID=$($State.FrontendProc.Id). Esperando puertos :5175 y :3000..."
 
